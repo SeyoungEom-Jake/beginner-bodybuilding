@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>보디빌딩 입문자 가이드 | 안전하게 시작하는 첫 8주</title>
+  <meta name="description" content="보디빌딩을 처음 시작하는 분들을 위한 안전한 운동 루틴, 식단 기초, 용어, FAQ, 계산기(1RM/단백질)와 초보 프로그램 생성기까지 한 번에." />
+  <meta property="og:title" content="보디빌딩 입문자 가이드" />
+  <meta property="og:description" content="루틴·식단·회복·자세·용어·FAQ + 초보 프로그램 생성기 + 계산기" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --faint: rgba(255,255,255,.52);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --shadow2: 0 10px 26px rgba(0,0,0,.25);
+      --radius: 20px;
+      --radius2: 14px;
+      --brand: #7c5cff;
+      --brand2:#35d0ff;
+      --good:#35f1a7;
+      --warn:#ffce5c;
+      --bad:#ff5c74;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕", sans-serif;
+    }
+    :root[data-theme="light"]{
+      --bg: #f6f7fb;
+      --panel: rgba(10,14,26,.06);
+      --panel2: rgba(10,14,26,.08);
+      --text: rgba(10,14,26,.92);
+      --muted: rgba(10,14,26,.64);
+      --faint: rgba(10,14,26,.52);
+      --line: rgba(10,14,26,.12);
+      --shadow: 0 18px 50px rgba(10,14,26,.10);
+      --shadow2: 0 10px 26px rgba(10,14,26,.10);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 18% -10%, color-mix(in oklab, var(--brand) 32%, transparent), transparent 68%),
+        radial-gradient(900px 520px at 85% 10%, color-mix(in oklab, var(--brand2) 26%, transparent), transparent 70%),
+        radial-gradient(900px 520px at 55% 110%, color-mix(in oklab, var(--good) 12%, transparent), transparent 75%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    .skip{
+      position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip:focus{
+      left:20px; top:16px; width:auto; height:auto; padding:10px 12px;
+      background: var(--panel2); border:1px solid var(--line); border-radius:12px;
+      z-index:9999;
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.3px;
+    }
+    .logo-badge{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: var(--shadow2);
+      display:grid; place-items:center;
+      color:white; font-weight:900;
+    }
+    .navlinks{
+      display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    }
+    .navlinks a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:12px;
+      color: var(--muted);
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{color:var(--text); border-color: var(--line); background: var(--panel)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      appearance:none; border:1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      box-shadow: none;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+      font-weight:650;
+    }
+    .btn:hover{background: var(--panel2); border-color: color-mix(in oklab, var(--line) 70%, var(--brand) 30%)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: color-mix(in oklab, var(--brand) 55%, var(--line));
+      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 78%, transparent), color-mix(in oklab, var(--brand2) 55%, transparent));
+    }
+    .btn.primary:hover{
+      border-color: color-mix(in oklab, var(--brand2) 60%, var(--line));
+      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 90%, transparent), color-mix(in oklab, var(--brand2) 70%, transparent));
+    }
+    .icon{
+      width:16px; height:16px; display:inline-block;
+      fill: currentColor;
+      opacity:.9;
+    }
+
+    /* Hero */
+    .hero{padding:44px 0 14px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .actions{flex-wrap:wrap; justify-content:flex-end}
+      .navlinks{display:none}
+    }
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel), color-mix(in oklab, var(--panel) 70%, transparent));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-inner{padding:22px}
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing:-1px;
+    }
+    .lead{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size: 16px;
+    }
+    .pills{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px}
+    .pill{
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel2) 90%, transparent);
+      padding:7px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight:650;
+      font-size: 13px;
+    }
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .mini{
+      margin-top:8px;
+      color: var(--faint);
+      font-size: 12.8px;
+    }
+    .hero-aside{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .stat{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:14px;
+      padding:16px 18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel) 85%, transparent);
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(440px 220px at 20% 0%, color-mix(in oklab, var(--brand) 24%, transparent), transparent 65%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .stat b{font-size:18px}
+    .stat small{display:block; color:var(--muted); margin-top:4px}
+    .stat code{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: color-mix(in oklab, var(--text) 70%, var(--brand2));
+      background: color-mix(in oklab, var(--panel2) 80%, transparent);
+      border:1px solid var(--line);
+      padding:6px 8px;
+      border-radius: 12px;
+      position:relative;
+    }
+
+    /* Sections */
+    section{padding:20px 0}
+    .section-head{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:14px;
+      margin:18px 0 12px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(20px, 2.2vw, 28px);
+      letter-spacing:-.6px;
+    }
+    .section-sub{
+      color:var(--muted);
+      margin:0;
+      max-width:66ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 980px){ .grid-3{grid-template-columns:1fr} }
+
+    .tile{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      box-shadow: var(--shadow2);
+      position:relative;
+    }
+    .tile h3{margin:0 0 7px; font-size:16px}
+    .tile p{margin:0; color:var(--muted); font-size:14px}
+    .badge{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:12px;
+      font-weight:750;
+      color: color-mix(in oklab, var(--text) 75%, var(--good));
+      border:1px solid color-mix(in oklab, var(--good) 38%, var(--line));
+      background: color-mix(in oklab, var(--good) 10%, transparent);
+      padding:6px 10px;
+      border-radius: 999px;
+      margin-bottom:10px;
+    }
+    .badge.warn{
+      color: color-mix(in oklab, var(--text) 75%, var(--warn));
+      border-color: color-mix(in oklab, var(--warn) 40%, var(--line));
+      background: color-mix(in oklab, var(--warn) 10%, transparent);
+    }
+    .badge.bad{
+      color: color-mix(in oklab, var(--text) 75%, var(--bad));
+      border-color: color-mix(in oklab, var(--bad) 38%, var(--line));
+      background: color-mix(in oklab, var(--bad) 10%, transparent);
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 980px){ .two-col{grid-template-columns:1fr} }
+
+    /* Forms */
+    label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
+    .field{
+      display:flex; flex-direction:column; gap:6px; margin-bottom:12px;
+    }
+    input, select, textarea{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel2) 90%, transparent);
+      color: var(--text);
+      padding:12px 12px;
+      font-size: 14.5px;
+      outline:none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    textarea{min-height: 88px; resize: vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color: color-mix(in oklab, var(--brand2) 50%, var(--line));
+      background: color-mix(in oklab, var(--panel2) 100%, transparent);
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 640px){ .row{grid-template-columns:1fr} }
+
+    .result{
+      border:1px dashed color-mix(in oklab, var(--line) 70%, var(--brand) 30%);
+      background: color-mix(in oklab, var(--panel2) 80%, transparent);
+      border-radius: var(--radius);
+      padding:14px;
+      color: var(--muted);
+    }
+    .result strong{color: var(--text)}
+    .plan{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .day{
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      border-radius: 16px;
+      padding:12px 12px;
+    }
+    .day-head{
+      display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:8px;
+      margin-bottom:8px;
+    }
+    .day-title{font-weight:850; letter-spacing:-.2px}
+    .day-meta{color:var(--faint); font-size:12.5px}
+    .items{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:6px;
+    }
+    .item{
+      display:flex; justify-content:space-between; gap:10px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: color-mix(in oklab, var(--panel2) 85%, transparent);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .item b{color:var(--text)}
+    .item span{color:var(--faint)}
+    .hint{
+      margin-top:10px;
+      color: var(--faint);
+      font-size: 12.8px;
+    }
+
+    /* Accordion */
+    details{
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      border-radius: var(--radius);
+      padding:14px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      letter-spacing:-.2px;
+      outline:none;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary::after{
+      content:"＋";
+      float:right;
+      color: color-mix(in oklab, var(--muted) 70%, var(--brand2));
+      font-weight:900;
+    }
+    details[open] summary::after{content:"－"}
+    details p{margin:10px 0 0; color:var(--muted)}
+    .callout{
+      border: 1px solid color-mix(in oklab, var(--brand2) 35%, var(--line));
+      background: radial-gradient(720px 260px at 10% 20%, color-mix(in oklab, var(--brand2) 16%, transparent), transparent 70%),
+                  color-mix(in oklab, var(--panel) 92%, transparent);
+      padding:16px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+    }
+    .callout b{display:block; margin-bottom:4px}
+    footer{
+      padding:28px 0 40px;
+      color: var(--faint);
+    }
+    .footer-grid{
+      display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      margin-top:18px;
+    }
+
+    /* Small util */
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    code.kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding:3px 7px;
+      border-radius: 10px;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--panel2) 85%, transparent);
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header>
+    <div class="container">
+      <div class="nav" role="navigation" aria-label="주요 메뉴">
+        <div class="logo" aria-label="사이트 로고">
+          <div class="logo-badge" aria-hidden="true">BB</div>
+          <div>
+            <div style="font-size:14px; opacity:.9; font-weight:900; letter-spacing:-.2px">보디빌딩 입문자 가이드</div>
+            <div style="font-size:12px; color:var(--muted)">안전 · 루틴 · 식단 · 회복</div>
+          </div>
+        </div>
+
+        <nav class="navlinks" aria-label="섹션 이동">
+          <a href="#start">시작 전</a>
+          <a href="#routine">루틴</a>
+          <a href="#nutrition">식단</a>
+          <a href="#calc">계산기</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="actions">
+          <button id="themeBtn" class="btn" type="button" aria-label="다크/라이트 모드 전환">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM2 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm18 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM4.22 4.22a1 1 0 0 1 1.41 0l.7.7a1 1 0 1 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41Zm13.45 13.45a1 1 0 0 1 1.41 0l.7.7a1 1 0 0 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41ZM19.78 4.22a1 1 0 0 1 0 1.41l-.7.7a1 1 0 1 1-1.41-1.41l.7-.7a1 1 0 0 1 1.41 0ZM6.33 17.67a1 1 0 0 1 0 1.41l-.7.7a1 1 0 0 1-1.41-1.41l.7-.7a1 1 0 0 1 1.41 0Z"/>
+            </svg>
+            <span id="themeLabel">모드</span>
+          </button>
+          <a class="btn primary" href="#builder">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm2 0v12h14V6H5Zm2 2h2v2H7V8Zm0 4h2v2H7v-2Zm4-4h6v2h-6V8Zm0 4h6v2h-6v-2Z"/>
+            </svg>
+            <span>루틴 생성기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <div class="card-inner">
+            <h1>처음 시작하는 보디빌딩,<br/>“안전하게”가 제일 빠릅니다.</h1>
+            <p class="lead">
+              무작정 무게부터 올리기보다, <b>자세·강도·회복·식단</b>의 기본을 잡으면
+              8주 뒤 몸도 기록도 훨씬 깔끔하게 올라옵니다.
+            </p>
+
+            <div class="pills" aria-label="핵심 포인트">
+              <span class="pill">초보 8주 로드맵</span>
+              <span class="pill">헬스장/홈트 선택</span>
+              <span class="pill">부상 예방 체크리스트</span>
+              <span class="pill">1RM·단백질 계산기</span>
+              <span class="pill">용어/FAQ 정리</span>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn primary" href="#start">3분만에 시작하기</a>
+              <a class="btn" href="#calc">계산기 바로가기</a>
+              <a class="btn" href="#faq">처음 FAQ</a>
+            </div>
+            <div class="mini">팁: 링크 이동은 <code class="kbd">Tab</code> / <code class="kbd">Enter</code>로도 가능합니다.</div>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="요약 카드">
+          <div class="stat">
+            <div style="position:relative">
+              <b>초보 1순위</b>
+              <small>기록보다 <b>폼(자세)</b> 먼저</small>
+            </div>
+            <code>RPE 6~8</code>
+          </div>
+          <div class="stat">
+            <div style="position:relative">
+              <b>주 3회면 충분</b>
+              <small>꾸준함이 가장 큰 “프로그램”</small>
+            </div>
+            <code>8주</code>
+          </div>
+          <div class="stat">
+            <div style="position:relative">
+              <b>회복이 성장</b>
+              <small>수면·단백질·스트레스 관리</small>
+            </div>
+            <code>7~9h</code>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- START -->
+    <section id="start">
+      <div class="section-head">
+        <div>
+          <h2>시작 전: 이것만은 꼭</h2>
+          <p class="section-sub">“열심히”보다 “안전하게 꾸준히”를 위한 최소 체크리스트.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="tile">
+          <div class="badge">준비</div>
+          <h3>목표를 1개만 고르기</h3>
+          <p>근비대(근육 증가) / 체지방 감량 / 기초체력 중 하나에 집중하세요. 목표가 여러 개면 루틴이 흔들려요.</p>
+        </div>
+        <div class="tile">
+          <div class="badge warn">주의</div>
+          <h3>통증 vs 근육통 구분</h3>
+          <p>관절/찌릿한 통증은 “즉시 중단” 신호일 수 있어요. 근육통은 대개 24~72시간 내 완화됩니다.</p>
+        </div>
+        <div class="tile">
+          <div class="badge bad">금지</div>
+          <h3>첫날부터 ‘최대중량’</h3>
+          <p>초보는 신경계/자세 적응이 먼저라 과부하가 위험합니다. 2~4주간은 기술·리듬을 깔아주세요.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="callout">
+        <b>안전 기본 규칙 (초보용)</b>
+        <div style="color:var(--muted)">
+          ① 워밍업 5~10분 + 가벼운 준비세트 ② “마지막 1~2회가 빡센 정도”로 종료
+          ③ 같은 동작은 주 2~3번 반복하며 폼을 학습 ④ 휴식은 “다음 세트 품질이 유지될 만큼”
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE BUILDER -->
+    <section id="builder">
+      <div class="section-head">
+        <div>
+          <h2>초보 프로그램 생성기</h2>
+          <p class="section-sub">선택만 하면 “주간 루틴”이 자동으로 나옵니다. 출력된 계획은 그대로 메모앱에 복붙해서 쓰세요.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-inner">
+            <div class="row">
+              <div class="field">
+                <label for="goal">목표</label>
+                <select id="goal">
+                  <option value="hypertrophy">근비대(근육 증가)</option>
+                  <option value="fatloss">체지방 감량(헬스 기반)</option>
+                  <option value="strength">기초 힘/기술(초보)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="days">주당 운동 횟수</label>
+                <select id="days">
+                  <option value="3">주 3회</option>
+                  <option value="4">주 4회</option>
+                  <option value="5">주 5회</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="place">환경</label>
+                <select id="place">
+                  <option value="gym">헬스장(기구/바벨 가능)</option>
+                  <option value="home">홈트(덤벨/밴드 중심)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="level">경험</label>
+                <select id="level">
+                  <option value="trueBeginner">완전 초보(자세부터)</option>
+                  <option value="some">헬스장 경험 있음(6개월 미만)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="time">1회 운동시간</label>
+                <select id="time">
+                  <option value="45">약 45분</option>
+                  <option value="60" selected>약 60분</option>
+                  <option value="75">약 75분</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pain">현재 통증/부상</label>
+                <select id="pain">
+                  <option value="none" selected>없음</option>
+                  <option value="lowback">허리(요추) 불편</option>
+                  <option value="shoulder">어깨 불편</option>
+                  <option value="knee">무릎 불편</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cta-row" style="margin-top:6px">
+              <button id="buildBtn" class="btn primary" type="button">루틴 만들기</button>
+              <button id="copyBtn" class="btn" type="button">텍스트로 복사</button>
+              <button id="resetBtn" class="btn" type="button">초기화</button>
+            </div>
+
+            <p class="hint">
+              강도 기준: 기본은 <b>RPE 6~8</b> (2~4회 남길 수 있는 여유).
+              세트 간 휴식: 복합운동 2~3분 / 보조운동 60~90초 권장.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <div class="result" id="planResult" aria-live="polite">
+              <strong>루틴이 여기에 생성됩니다.</strong><br/>
+              버튼을 눌러 시작해보세요.
+              <ul class="plan" id="planList" aria-label="주간 루틴 목록"></ul>
+            </div>
+            <p class="hint">
+              *주의: 본 사이트는 교육용 정보이며, 의학적 진단/처방이 아닙니다.
+              통증이 지속되거나 악화되면 전문가(의사/물리치료사/트레이너)와 상담하세요.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE BASICS -->
+    <section id="routine">
+      <div class="section-head">
+        <div>
+          <h2>루틴 기초: 초보가 가장 빨리 느는 구조</h2>
+          <p class="section-sub">초보는 “분할”보다 “빈도·기술·점진적 과부하”가 우선이에요.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="tile">
+          <div class="badge">핵심</div>
+          <h3>점진적 과부하</h3>
+          <p>매주 조금씩(무게/횟수/세트/폼 품질) 성장. “한 번에 많이”가 아니라 “매번 조금”이 승리합니다.</p>
+        </div>
+        <div class="tile">
+          <div class="badge">기술</div>
+          <h3>복합운동 2~3개</h3>
+          <p>스쿼트/힌지(데드계열)/프레스/로우 같은 큰 동작을 중심에 두면 시간 대비 효율이 커요.</p>
+        </div>
+        <div class="tile">
+          <div class="badge warn">관리</div>
+          <h3>볼륨은 ‘적당히’</h3>
+          <p>초보는 적은 볼륨에서도 잘 성장합니다. 과도한 볼륨은 회복을 망치고 폼을 무너뜨려요.</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:12px">
+        <div class="tile">
+          <h3>초보 8주 운영법(간단 버전)</h3>
+          <p>
+            <b>1~2주</b>: 폼 학습, 가벼운 무게, 일정한 템포<br/>
+            <b>3~6주</b>: 매주 1~2회 반복 증가(또는 2.5kg 증량)<br/>
+            <b>7~8주</b>: 피로가 쌓이면 1주 “가볍게”(세트 20~30% 감소)
+          </p>
+        </div>
+        <div class="tile">
+          <h3>워밍업(5~10분) 초간단</h3>
+          <p>
+            ① 가벼운 유산소 3~5분<br/>
+            ② 관절 가동성(어깨/고관절 위주) 1~2분<br/>
+            ③ 오늘 첫 복합운동 “준비세트” 2~3세트 (무게 점진 상승)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section id="nutrition">
+      <div class="section-head">
+        <div>
+          <h2>식단 기초: 어렵게 하지 말기</h2>
+          <p class="section-sub">초보는 “완벽한 식단”보다 “지속되는 습관”이 더 효과적이에요.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="tile">
+          <div class="badge">우선순위 1</div>
+          <h3>단백질</h3>
+          <p>매 끼니에 단백질을 “눈에 보이게” 넣기. (닭/계란/두부/살코기/그릭요거트 등)</p>
+        </div>
+        <div class="tile">
+          <div class="badge">우선순위 2</div>
+          <h3>총 섭취량(칼로리)</h3>
+          <p>근육 증가: 살짝 여유(소폭 흑자) / 감량: 살짝 적게(소폭 적자). 극단은 오래 못 갑니다.</p>
+        </div>
+        <div class="tile">
+          <div class="badge warn">우선순위 3</div>
+          <h3>수면 & 수분</h3>
+          <p>늦게 자면서 보충제만 늘리면 성장이 멈춰요. 물+수면이 거의 “무료 퍼포먼스”입니다.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="callout">
+        <b>초보용 식단 체크(매일 3개만)</b>
+        <div style="color:var(--muted)">
+          ① 단백질 목표 달성 ② 채소/과일 1~2회 ③ 수면 7시간 이상(가능하면)
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATORS -->
+    <section id="calc">
+      <div class="section-head">
+        <div>
+          <h2>계산기</h2>
+          <p class="section-sub">초보에게 자주 필요한 두 가지: 1RM(추정)과 단백질 목표.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-inner">
+            <h3 style="margin:0 0 8px">1RM(추정) 계산기</h3>
+            <p style="margin:0 0 12px; color:var(--muted); font-size:14px">
+              무게(kg) × 반복 횟수로 “대략적인” 1RM을 계산합니다. (정확한 측정이 아니라 참고용)
+            </p>
+            <div class="row">
+              <div class="field">
+                <label for="liftKg">사용 무게(kg)</label>
+                <input id="liftKg" inputmode="decimal" placeholder="예: 60" />
+              </div>
+              <div class="field">
+                <label for="liftReps">반복 횟수(reps)</label>
+                <input id="liftReps" inputmode="numeric" placeholder="예: 8" />
+              </div>
+            </div>
+            <button id="oneRmBtn" class="btn primary" type="button">1RM 계산</button>
+            <div class="result" id="oneRmOut" style="margin-top:12px">
+              <strong>결과:</strong> 값 입력 후 계산을 눌러주세요.
+            </div>
+            <p class="hint">추천: 초보는 1RM 테스트 대신, 6~10회 가능한 무게로 안전하게 진행하세요.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <h3 style="margin:0 0 8px">단백질 목표 계산기</h3>
+            <p style="margin:0 0 12px; color:var(--muted); font-size:14px">
+              체중(kg)을 기준으로 하루 단백질 범위를 제안합니다. (초보/일반 운동 기준)
+            </p>
+            <div class="row">
+              <div class="field">
+                <label for="bw">체중(kg)</label>
+                <input id="bw" inputmode="decimal" placeholder="예: 72" />
+              </div>
+              <div class="field">
+                <label for="ptype">운동 목적</label>
+                <select id="ptype">
+                  <option value="basic" selected>기본(꾸준히 운동)</option>
+                  <option value="gain">근육 증가 중심</option>
+                  <option value="cut">감량(근손실 최소화)</option>
+                </select>
+              </div>
+            </div>
+            <button id="proteinBtn" class="btn primary" type="button">단백질 목표 계산</button>
+            <div class="result" id="proteinOut" style="margin-top:12px">
+              <strong>결과:</strong> 값 입력 후 계산을 눌러주세요.
+            </div>
+            <p class="hint">팁: “하루 목표”를 3~4끼에 나눠 먹으면 체감 난이도가 내려갑니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY + FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <h2>FAQ / 용어</h2>
+          <p class="section-sub">초보가 자주 막히는 지점을 빠르게 해결해요.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <details>
+            <summary>Q. 초보는 어떤 분할이 좋아요?</summary>
+            <p>
+              보통 <b>주 3회 전신</b> 또는 <b>주 4회 상/하</b>가 무난합니다.
+              초보는 “근육 부위별로 세게 한 번”보다 “자주, 깔끔하게 반복”이 폼과 성장에 유리해요.
+            </p>
+          </details>
+
+          <details>
+            <summary>Q. 무게를 올려도 되나요? 기준이 있어요?</summary>
+            <p>
+              같은 무게로 목표 반복을 달성하고도 <b>2회 정도 여유</b>가 남는 느낌(RPE 7 안쪽)이면,
+              다음 주에 <b>반복 +1~2</b> 또는 <b>2.5kg</b> 정도만 올려보세요.
+            </p>
+          </details>
+
+          <details>
+            <summary>Q. 운동 후 “펌핑”이 없으면 실패한 건가요?</summary>
+            <p>
+              아니요. 펌핑은 느낌일 뿐이고, 성장에는 <b>총 훈련량</b>, <b>폼</b>, <b>회복</b>이 더 중요합니다.
+              특히 초보는 펌핑보다 동작을 안정적으로 반복하는 게 우선이에요.
+            </p>
+          </details>
+
+          <details>
+            <summary>Q. 보충제는 뭐부터 필요해요?</summary>
+            <p>
+              필수는 없습니다. 굳이 순서를 정하면 <b>단백질</b>(식사로 부족할 때 보완) → <b>크레아틴</b>(일상적으로)
+              정도가 흔한 선택지예요. 다만 개인 건강상태/약 복용이 있다면 전문가 상담이 안전합니다.
+            </p>
+          </details>
+        </div>
+
+        <div>
+          <details open>
+            <summary>용어: RPE / RIR이 뭔가요?</summary>
+            <p>
+              <b>RPE</b>는 “체감 강도”, <b>RIR</b>은 “남은 반복 수”예요.
+              예를 들어 RIR 2는 “2번은 더 할 수 있었음” 느낌. 초보는 대체로 <b>RIR 1~3</b> 범위가 안전합니다.
+            </p>
+          </details>
+
+          <details>
+            <summary>용어: 볼륨(Volume)</summary>
+            <p>
+              보통 “세트 × 반복 × 무게”처럼 운동량을 뜻해요. 초보는 볼륨을 과하게 늘리기보다,
+              <b>폼이 무너지지 않는 수준</b>에서 천천히 올리는 게 좋습니다.
+            </p>
+          </details>
+
+          <details>
+            <summary>용어: 복합운동 / 보조운동</summary>
+            <p>
+              <b>복합운동</b>은 여러 관절/근육이 함께 쓰이는 큰 동작(스쿼트, 로우, 프레스 등),
+              <b>보조운동</b>은 특정 부위를 보강하는 동작(레터럴 레이즈, 컬, 익스텐션 등)입니다.
+            </p>
+          </details>
+
+          <details>
+            <summary>Q. “정체기”가 벌써 온 것 같아요.</summary>
+            <p>
+              초보 정체처럼 보이는 경우는 대부분 (1) 수면 부족 (2) 너무 자주 실패지점까지 감 (3) 루틴 일관성 부족입니다.
+              2주만 “무리하지 않고” 꾸준히 하면 다시 올라오는 경우가 많아요.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="callout">
+        <b>오늘 할 일 딱 3개</b>
+        <div style="color:var(--muted)">
+          ① 루틴 생성기로 주간 계획 만들기 → ② 첫 운동은 “가볍게 폼 연습” → ③ 단백질/수면 하나만 개선하기
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>© <span id="year"></span> Beginner Bodybuilding Guide</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <span style="color:var(--muted)">빠른 이동:</span>
+          <a href="#builder">루틴 생성기</a>
+          <span aria-hidden="true">·</span>
+          <a href="#calc">계산기</a>
+          <span aria-hidden="true">·</span>
+          <a href="#start">시작 전</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Theme ----------
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function detectPreferredTheme(){
+      const saved = localStorage.getItem('bb_theme');
+      if(saved === 'light' || saved === 'dark') return saved;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    function applyTheme(theme){
+      root.dataset.theme = theme;
+      localStorage.setItem('bb_theme', theme);
+      themeLabel.textContent = theme === 'light' ? '라이트' : '다크';
+      themeBtn.setAttribute('aria-pressed', theme === 'dark');
+    }
+    applyTheme(detectPreferredTheme());
+    themeBtn.addEventListener('click', () => {
+      const next = (root.dataset.theme === 'dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // ---------- Smooth anchor (for older browsers) ----------
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(!id || id === '#') return;
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.pushState(null,'',id);
+      });
+    });
+
+    // ---------- Routine Builder ----------
+    const goalEl = document.getElementById('goal');
+    const daysEl = document.getElementById('days');
+    const placeEl = document.getElementById('place');
+    const levelEl = document.getElementById('level');
+    const timeEl = document.getElementById('time');
+    const painEl = document.getElementById('pain');
+    const buildBtn = document.getElementById('buildBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const planResult = document.getElementById('planResult');
+    const planList = document.getElementById('planList');
+
+    function fmtSet(reps, sets, note){
+      return { reps, sets, note };
+    }
+
+    function baseExercises(place, pain){
+      const gym = place === 'gym';
+      // Pain-friendly swaps (simple, beginner-safe suggestions)
+      const swaps = {
+        lowback: {
+          hinge: gym ? '힙 쓰러스트(머신/바벨) 또는 레그컬' : '힙 브릿지(덤벨) 또는 밴드 힙힌지',
+          squat: gym ? '레그프레스(가벼운 깊이) 또는 고블릿 스쿼트' : '고블릿 스쿼트(가볍게) 또는 스텝업',
+        },
+        shoulder: {
+          press: gym ? '인클라인 머신 프레스 또는 푸쉬업(그립 중립)' : '푸쉬업(손목 중립/높이 조절) 또는 덤벨 플로어프레스',
+          raise: gym ? '케이블 레터럴(가볍게) 또는 페이스풀' : '밴드 페이스풀 또는 레터럴(가볍게)',
+        },
+        knee: {
+          squat: gym ? '레그프레스(통증 없는 범위) 또는 박스 스쿼트' : '스텝업(낮게) 또는 힙힌지(햄스트링 위주)',
+          quad: gym ? '레그익스텐션(가볍게) 또는 스플릿스쿼트(짧은 범위)' : '월싯(짧게) 또는 스플릿스쿼트(짧은 범위)',
+        }
+      };
+
+      const defaultSet = {
+        squat: gym ? '고블릿 스쿼트 또는 스미스 스쿼트' : '고블릿 스쿼트(덤벨) 또는 스쿼트(체중+밴드)',
+        hinge: gym ? '루마니안 데드리프트(가볍게) 또는 백익스텐션' : '덤벨 RDL 또는 힙 브릿지',
+        press: gym ? '덤벨 벤치프레스 또는 머신 프레스' : '푸쉬업 또는 덤벨 플로어프레스',
+        row: gym ? '랫풀다운 또는 시티드 로우' : '밴드 로우 또는 원암 덤벨 로우',
+        curl: gym ? '덤벨 컬' : '덤벨/밴드 컬',
+        triceps: gym ? '케이블 푸쉬다운' : '오버헤드 익스텐션(덤벨/밴드)',
+        raise: gym ? '레터럴 레이즈' : '레터럴(덤벨/밴드)',
+        core: gym ? '플랭크 + 데드버그' : '플랭크 + 데드버그',
+        calves: gym ? '카프 레이즈(머신/스탠딩)' : '카프 레이즈(체중/덤벨)'
+      };
+
+      const s = JSON.parse(JSON.stringify(defaultSet));
+      if(pain in swaps){
+        if(swaps[pain].squat) s.squat = swaps[pain].squat;
+        if(swaps[pain].hinge) s.hinge = swaps[pain].hinge;
+        if(swaps[pain].press) s.press = swaps[pain].press;
+        if(swaps[pain].raise) s.raise = swaps[pain].raise;
+        if(swaps[pain].quad) s.quad = swaps[pain].quad;
+      }
+      return s;
+    }
+
+    function buildPlan(){
+      const goal = goalEl.value;
+      const days = parseInt(daysEl.value, 10);
+      const place = placeEl.value;
+      const level = levelEl.value;
+      const time = parseInt(timeEl.value, 10);
+      const pain = painEl.value;
+
+      const ex = baseExercises(place, pain);
+
+      // Amount of work by time
+      const isShort = time <= 45;
+      const isLong = time >= 75;
+
+      // Rep ranges by goal
+      const repMain = goal === 'strength' ? '4~6회' : '6~10회';
+      const repAssist = goal === 'strength' ? '6~10회' : '10~15회';
+      const cardio = goal === 'fatloss' ? '마무리 10~15분 가벼운 유산소(선택)' : '선택';
+
+      const warmup = '워밍업 5~10분 + 준비세트 2~3세트';
+      const noteBase =
+        (level === 'trueBeginner')
+          ? 'RPE 6~7(여유 2~4회) · 폼 우선'
+          : 'RPE 7~8(여유 1~3회) · 폼 유지';
+
+      const setMain = isShort ? '2~3세트' : (isLong ? '3~4세트' : '3세트');
+      const setAssist = isShort ? '2세트' : (isLong ? '3세트' : '2~3세트');
+
+      const daysLabel = Array.from({length: days}, (_,i)=> `Day ${i+1}`);
+
+      // Templates
+      const A = [
+        { name: ex.squat, detail: `${setMain} × ${repMain}`, note: '하체(스쿼트 패턴)' },
+        { name: ex.press, detail: `${setMain} × ${repMain}`, note: '가슴/어깨 프레스' },
+        { name: ex.row, detail: `${setMain} × ${repMain}`, note: '등 당기기' },
+        { name: ex.raise, detail: `${setAssist} × ${repAssist}`, note: '어깨 보강' },
+        { name: ex.core, detail: `2~3세트 × 30~45초`, note: '코어' },
+      ];
+      const B = [
+        { name: ex.hinge, detail: `${setMain} × ${repMain}`, note: '후면사슬(힌지)' },
+        { name: ex.row, detail: `${setMain} × ${repMain}`, note: '등' },
+        { name: ex.press, detail: `${setAssist} × ${repAssist}`, note: '푸시 보강' },
+        { name: ex.curl, detail: `${setAssist} × ${repAssist}`, note: '이두' },
+        { name: ex.triceps, detail: `${setAssist} × ${repAssist}`, note: '삼두' },
+      ];
+      const C = [
+        { name: (pain === 'knee' && ex.quad) ? ex.quad : (place==='gym' ? '레그프레스 또는 런지(가볍게)' : '스텝업 또는 런지(가볍게)'), detail: `${setAssist} × ${repAssist}`, note: '하체 보강' },
+        { name: ex.row, detail: `${setAssist} × ${repAssist}`, note: '등 보강' },
+        { name: place==='gym' ? '인클라인 덤벨프레스 또는 체스트프레스' : '푸쉬업(높이 조절) 또는 덤벨 프레스', detail: `${setAssist} × ${repAssist}`, note: '상체 보강' },
+        { name: ex.calves, detail: `2~3세트 × 10~15회`, note: '종아리' },
+        { name: ex.core, detail: `2~3세트`, note: '코어' },
+      ];
+
+      // Build schedule pattern
+      let schedule = [];
+      if(days === 3){
+        schedule = [A, B, A]; // ABA
+      } else if(days === 4){
+        // Upper/Lower-ish but beginner-friendly
+        const U = [
+          { name: ex.press, detail: `${setMain} × ${repMain}`, note: '푸시' },
+          { name: ex.row, detail: `${setMain} × ${repMain}`, note: '풀' },
+          { name: ex.raise, detail: `${setAssist} × ${repAssist}`, note: '어깨' },
+          { name: ex.triceps, detail: `${setAssist} × ${repAssist}`, note: '삼두' },
+          { name: ex.curl, detail: `${setAssist} × ${repAssist}`, note: '이두' },
+        ];
+        const L = [
+          { name: ex.squat, detail: `${setMain} × ${repMain}`, note: '스쿼트 패턴' },
+          { name: ex.hinge, detail: `${setMain} × ${repMain}`, note: '힌지 패턴' },
+          { name: (pain === 'knee' && ex.quad) ? ex.quad : (place==='gym' ? '레그컬 또는 레그익스텐션(가볍게)' : '햄스트링 컬(밴드) 또는 스텝업'), detail: `${setAssist} × ${repAssist}`, note: '보강' },
+          { name: ex.calves, detail: `2~3세트 × 10~15회`, note: '종아리' },
+          { name: ex.core, detail: `2~3세트`, note: '코어' },
+        ];
+        schedule = [U, L, U, L];
+      } else {
+        // 5 days: reduce per-day load, increase frequency
+        schedule = [A, B, C, A, B].map(day =>
+          day.slice(0, isShort ? 4 : 5)
+        );
+      }
+
+      // Output header
+      const goalMap = { hypertrophy:'근비대', fatloss:'감량', strength:'기초 힘/기술' };
+      const placeMap = { gym:'헬스장', home:'홈트' };
+
+      const headline = `주 ${days}회 · ${goalMap[goal]} · ${placeMap[place]} · ${noteBase}`;
+      const cautions = [];
+      if(pain !== 'none') cautions.push(`현재 선택: ${pain === 'lowback' ? '허리' : pain === 'shoulder' ? '어깨' : '무릎'} 불편 (대체 운동 적용)`);
+      if(goal === 'fatloss') cautions.push(`감량 목표: ${cardio}`);
+
+      // Render
+      planList.innerHTML = '';
+      schedule.forEach((day, idx)=>{
+        const li = document.createElement('li');
+        li.className = 'day';
+        const dayTitle = daysLabel[idx] || `Day ${idx+1}`;
+        const meta = `${warmup} · 마무리: 스트레칭 3~5분 · 유산소: ${cardio}`;
+
+        li.innerHTML = `
+          <div class="day-head">
+            <div class="day-title">${dayTitle}</div>
+            <div class="day-meta">${meta}</div>
+          </div>
+          <div class="items">
+            ${day.map(exr => `
+              <div class="item">
+                <div><b>${escapeHtml(exr.name)}</b> <span>· ${escapeHtml(exr.note)}</span></div>
+                <div>${escapeHtml(exr.detail)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        planList.appendChild(li);
+      });
+
+      planResult.firstChild && (planResult.firstChild.textContent = '');
+      planResult.innerHTML = `<strong>${headline}</strong><br/>
+        ${cautions.length ? `<span style="color:var(--faint)">메모: ${escapeHtml(cautions.join(' / '))}</span>` : `<span style="color:var(--faint)">메모: 무리하지 말고, 폼이 유지되는 범위에서만 증가하세요.</span>`}
+        <ul class="plan" id="planList">${planList.innerHTML}</ul>
+      `;
+
+      // Ensure planList points to the new DOM list
+      const newList = planResult.querySelector('#planList');
+      planList.replaceWith(newList);
+      // update global reference
+      window.__planList = newList;
+      window.__planText = exportPlanText(headline, warmup, cardio, schedule);
+
+      // Focus result for accessibility
+      planResult.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function exportPlanText(headline, warmup, cardio, schedule){
+      const lines = [];
+      lines.push(`📌 ${headline}`);
+      lines.push(`- ${warmup}`);
+      lines.push(`- 유산소(선택): ${cardio}`);
+      lines.push('');
+      schedule.forEach((day, idx)=>{
+        lines.push(`Day ${idx+1}`);
+        day.forEach(exr=>{
+          lines.push(`- ${exr.name} | ${exr.detail} | ${exr.note}`);
+        });
+        lines.push('');
+      });
+      lines.push('운영 팁: 폼 유지 > 중량. 통증/저림/찌릿함이 있으면 즉시 중단하고 점검하세요.');
+      return lines.join('\n');
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#039;");
+    }
+
+    buildBtn.addEventListener('click', buildPlan);
+    resetBtn.addEventListener('click', ()=>{
+      goalEl.value = 'hypertrophy';
+      daysEl.value = '3';
+      placeEl.value = 'gym';
+      levelEl.value = 'trueBeginner';
+      timeEl.value = '60';
+      painEl.value = 'none';
+      planResult.innerHTML = `<strong>루틴이 여기에 생성됩니다.</strong><br/>버튼을 눌러 시작해보세요.<ul class="plan" id="planList"></ul>`;
+      window.__planText = '';
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = window.__planText || '';
+      if(!text.trim()){
+        toast('먼저 루틴을 생성해주세요.');
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(text);
+        toast('루틴 텍스트를 복사했어요!');
+      }catch{
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('루틴 텍스트를 복사했어요!');
+      }
+    });
+
+    // ---------- Calculators ----------
+    const oneRmBtn = document.getElementById('oneRmBtn');
+    const liftKg = document.getElementById('liftKg');
+    const liftReps = document.getElementById('liftReps');
+    const oneRmOut = document.getElementById('oneRmOut');
+
+    function toNum(v){
+      const n = Number(String(v).replace(',', '.'));
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    // Epley formula: 1RM = w * (1 + reps/30)
+    oneRmBtn.addEventListener('click', ()=>{
+      const w = toNum(liftKg.value);
+      const r = toNum(liftReps.value);
+      if(!(w>0) || !(r>0) || r>20){
+        oneRmOut.innerHTML = `<strong>결과:</strong> 무게는 0보다 크게, 반복은 1~20 범위로 입력해주세요.`;
+        return;
+      }
+      const one = w * (1 + r/30);
+      const ninety = one * 0.9;
+      const eighty = one * 0.8;
+      const seventy = one * 0.7;
+      oneRmOut.innerHTML =
+        `<strong>결과:</strong> 추정 1RM ≈ <strong>${one.toFixed(1)} kg</strong><br/>
+         <span style="color:var(--faint)">훈련 참고(대략): 90% ${ninety.toFixed(1)} · 80% ${eighty.toFixed(1)} · 70% ${seventy.toFixed(1)} kg</span>`;
+    });
+
+    const proteinBtn = document.getElementById('proteinBtn');
+    const bw = document.getElementById('bw');
+    const ptype = document.getElementById('ptype');
+    const proteinOut = document.getElementById('proteinOut');
+
+    proteinBtn.addEventListener('click', ()=>{
+      const weight = toNum(bw.value);
+      if(!(weight>0)){
+        proteinOut.innerHTML = `<strong>결과:</strong> 체중(kg)을 입력해주세요.`;
+        return;
+      }
+      let range;
+      const t = ptype.value;
+      if(t === 'basic') range = [1.4, 1.8];
+      if(t === 'gain') range = [1.6, 2.0];
+      if(t === 'cut') range = [1.8, 2.2];
+
+      const min = weight * range[0];
+      const max = weight * range[1];
+
+      // Simple meal split suggestion
+      const meals = 3.5; // average of 3~4 meals
+      const perMeal = ((min + max) / 2) / meals;
+
+      proteinOut.innerHTML =
+        `<strong>결과:</strong> 하루 단백질 목표 ≈ <strong>${min.toFixed(0)} ~ ${max.toFixed(0)} g</strong><br/>
+         <span style="color:var(--faint)">끼니 3~4회로 나누면 1끼당 대략 ${perMeal.toFixed(0)} g 전후</span>`;
+    });
+
+    // ---------- Toast ----------
+    function toast(msg){
+      const node = document.createElement('div');
+      node.textContent = msg;
+      node.setAttribute('role', 'status');
+      node.style.position = 'fixed';
+      node.style.left = '50%';
+      node.style.bottom = '18px';
+      node.style.transform = 'translateX(-50%)';
+      node.style.padding = '10px 12px';
+      node.style.borderRadius = '14px';
+      node.style.border = '1px solid var(--line)';
+      node.style.background = 'color-mix(in oklab, var(--panel2) 92%, transparent)';
+      node.style.backdropFilter = 'blur(10px)';
+      node.style.color = 'var(--text)';
+      node.style.boxShadow = 'var(--shadow2)';
+      node.style.zIndex = '99999';
+      node.style.maxWidth = 'min(560px, calc(100vw - 20px))';
+      node.style.textAlign = 'center';
+      node.style.fontWeight = '700';
+      document.body.appendChild(node);
+      setTimeout(()=>{ node.style.opacity = '0'; node.style.transition = 'opacity .25s ease'; }, 1400);
+      setTimeout(()=> node.remove(), 1750);
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Build initial example plan for better first impression
+    buildPlan();
+  </script>
+</body>
+</html>
+
